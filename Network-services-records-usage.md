@@ -7,11 +7,11 @@ Records are created or updated as a consequence of service instantiation, which 
 Through this endpoint GET request, the Records returns a `JSON` formatted paginated list of service records.
 
 * Request:
-```
+```bash
 curl -X GET -H "Content-type:application/json" <base URL>/records/nsr/ns-instances
 ```
 * Response:
-```
+```json
 [
     {
         "created_at": "2018-02-26T16:27:55.863+00:00",
@@ -26,11 +26,11 @@ curl -X GET -H "Content-type:application/json" <base URL>/records/nsr/ns-instanc
 ## POST
 Through this endpoint POST request, the Records store a `JSON` of service record.
 * Request:
-```
+```bash
 curl -X POST -H "Content-type:application/json" --data-binary @spec/fixtures/nsr-example.json <base URL>/records/nsr/ns-instances
 ```
 * Response:
-```
+```json
 {
    "created_at":"2018-02-26T16:27:55.863+00:00",
    "descriptor_version":"u1XvQWLbFaQQn.X8rBMr9pRwJSAZy5WhBFy8_OUt9-SzGOAR.490Oc4Ns.XtUN_8QhIJ6VXKbXza.TdAy08kC4",
@@ -44,11 +44,11 @@ curl -X POST -H "Content-type:application/json" --data-binary @spec/fixtures/nsr
 ## GET
 Through this endpoint GET request, the Records returns a `JSON` of service record requested.
 * Request:
-```
+```bash
 curl -X GET -H "Content-type:application/json" <base URL>/records/nsr/ns-instances/<service_instance_uuid>
 ```
 * Response:
-```
+```json
 [
     {
         "created_at": "2018-02-26T16:27:55.863+00:00",
@@ -67,13 +67,12 @@ Through this endpoint GET request, the Records sent as `JSON` of service record 
 ```
 curl -X PUT -H "Content-type:application/json" <base URL>/records/nsr/ns-instances/<service_instance_uuid> -d '{"id":<service uuid>,"descriptor_version":<latest service descriptor version>,"<field_to_be_updated>":<value>}'
 ```
-```
-Example:
+* Example:
+```bash
 curl -X PUT -H "Content-type:application/json" localhost:4011/records/nsr/ns-instances/32adeb1e-d981-16ec-dc44-e288e80067a1 -d '{"status":"terminated","descriptor_version":"u1XvQWLbFaQQn.X8rBMr9pRwJSAZy5WhBFy8_OUt9-SzGOAR.490Oc4Ns.XtUN_8QhIJ6VXKbXza.TdAy08kC4","id":"32adeb1e-d981-16ec-dc44-e288e80067a1"}'
-
 ```
 * Response:
-```
+```json
 {
    "created_at":"2018-02-26T17:10:03.286+00:00",
    "descriptor_version":"u1XvQWLbFaQQn.X8rBMr9pRwJSAZy5WhBFy8_OUt9-SzGOAR.490Oc4Ns.XtUN_8QhIJ6VXKbXza.TdAy08kC4",
@@ -82,3 +81,15 @@ curl -X PUT -H "Content-type:application/json" localhost:4011/records/nsr/ns-ins
    "uuid":"32adeb1e-d981-16ec-dc44-e288e80067a1"
 }
 ```
+## DELETE
+Through this endpoint DELETE request, the uuid of the Record sent will be deleted.
+
+```bash
+curl -X DELETE <base URL>/records/nsr/ns-instances/<service_instance_uuid>
+```
+Response:
+* Headers:
+    * Status: 200 OK
+    * Content-Type text/html
+* Body:
+    * Empty
