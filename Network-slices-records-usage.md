@@ -138,3 +138,15 @@ curl -X PUT -H "Content-type:application/json" localhost:4011/records/nsir/ns-in
    "uuid":"33adeb1e-d981-16ec-dc44-e288e80067a1"
 }
 ```
+## DELETE
+Through this endpoint DELETE request, the uuid of the Record sent will be deleted.
+
+```bash
+curl -X DELETE <base URL>/records/nsir/ns-instances/<service_instance_uuid>
+```
+Response:
+* Headers:
+    * Status: 200 OK
+    * Content-Type text/html
+* Body:
+    * Empty
