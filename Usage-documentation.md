@@ -16,6 +16,6 @@ Installing the Records is really easy. You'll need:
 1. in each one of the subfolders, just run:
   1. `bundle install`
   1. please follow each specific folder's instructions on which environment variables to set
-  1. `rale start`
+  1. `rake start`
 
 Installation can also be done using [son-install](https://github.com/sonata-nfv/son-install).
