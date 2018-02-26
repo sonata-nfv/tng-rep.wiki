@@ -2,7 +2,7 @@ This page has the usage documentation for the Service Platform Repository module
 
 The tng-rep REST API endpoints are coded in [these](https://github.com/sonata-nfv/tng-rep/blob/master/config.ru) files. The following pages give the details of the implemented REST API.
 
-The base `URL` used throughout this documentation (`<base URL>` from here on) is in the form of `http://<service platform url>/api/v2`.
+The base `URL` used throughout this documentation (`<base URL>` from here on) is in the form of `http://<service platform url>/records`.
 
 * [[Network Services Records|Network services records usage]]
 * [[Network Slices records|Network slices records usage]]
