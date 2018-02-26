@@ -61,28 +61,24 @@ curl -X GET -H "Content-type:application/json" <base URL>/records/nsr/ns-instanc
 ]
 ```
 
-## PUT (TODO)
-Through this endpoint GET request, the Records returns a `JSON` of service record requested.
+## PUT
+Through this endpoint GET request, the Records sent as `JSON` of service record will be updated.
 * Request:
 ```
-curl -X GET -H "Content-type:application/json" <base URL>/records/nsr/ns-instances/<service_instance_uuid>
+curl -X PUT -H "Content-type:application/json" <base URL>/records/nsr/ns-instances/<service_instance_uuid> -d '{"id":<service uuid>,"descriptor_version":<latest service descriptor version>,"<field_to_be_updated>":<value>}'
+```
+```
+Example:
+curl -X PUT -H "Content-type:application/json" localhost:4011/records/nsr/ns-instances/32adeb1e-d981-16ec-dc44-e288e80067a1 -d '{"status":"terminated","descriptor_version":"u1XvQWLbFaQQn.X8rBMr9pRwJSAZy5WhBFy8_OUt9-SzGOAR.490Oc4Ns.XtUN_8QhIJ6VXKbXza.TdAy08kC4","id":"32adeb1e-d981-16ec-dc44-e288e80067a1"}'
+
 ```
 * Response:
 ```
-[
-    {
-        "created_at": "2018-02-26T16:27:55.863+00:00",
-        "descriptor_version": "u1XvQWLbFaQQn.X8rBMr9pRwJSAZy5WhBFy8_OUt9-SzGOAR.490Oc4Ns.XtUN_8QhIJ6VXKbXza.TdAy08kC4",
-        "status": "normal operation",
-        "updated_at": "2018-02-26T16:27:55.863+00:00",
-        "uuid": "32adeb1e-d981-16ec-dc44-e288e80067a1",
-        "version": "1"
-    }
-]
+{
+   "created_at":"2018-02-26T17:10:03.286+00:00",
+   "descriptor_version":"u1XvQWLbFaQQn.X8rBMr9pRwJSAZy5WhBFy8_OUt9-SzGOAR.490Oc4Ns.XtUN_8QhIJ6VXKbXza.TdAy08kC4",
+   "status":"terminated",
+   "updated_at":"2018-02-26T17:10:03.286+00:00",
+   "uuid":"32adeb1e-d981-16ec-dc44-e288e80067a1"
+}
 ```
-
-
-
-
-
-
