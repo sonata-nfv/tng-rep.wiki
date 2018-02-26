@@ -13,9 +13,9 @@ The base `URL` used throughout this documentation (`<base URL>` from here on) is
 Installing the Records is really easy. You'll need:
 
 1. the [ruby](http://www.ruby-lang.org) programming language: we prefer doing this by using a version manager tool such as [rvm](https://rvm.io) or [rbenv](http://rbenv.org) (we are using version **2.2.3**);
-1. in each one of the subfolders, just run:
+1. in the root folder, just run:
   1. `bundle install`
-  1. please follow each specific folder's instructions on which environment variables to set
+  1. please follow instructions on which environment variables to set
   1. `rake start`
 
 Installation can also be done using [son-install](https://github.com/sonata-nfv/son-install).
