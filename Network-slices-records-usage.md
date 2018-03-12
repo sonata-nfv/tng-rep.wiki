@@ -77,7 +77,7 @@ curl -X POST -H "Content-type:application/json" --data-binary @spec/fixtures/nsi
    "uuid":"33adeb1e-d981-16ec-dc44-e288e80067a1"
 }
 ```
-# `/records/nsir/ns-instances:<service_instance_uuid>`
+# `/records/nsir/ns-instances/<service_instance_uuid>`
 ## GET
 Through this endpoint GET request, the Records returns a `JSON` of service record requested.
 * Request:
