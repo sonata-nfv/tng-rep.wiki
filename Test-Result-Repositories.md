@@ -140,7 +140,7 @@ curl -X POST-H "Content-type:application/json" --data-binary @spec/fixtures/trr-
 ]
 ```
 
-# `/trr/test-suite-results/<test_plan_uuid>`
+# `/trr/test-suite-results/<test_suite_result_uuid>`
 ## GET
 Through this endpoint GET request, the trr returns a `JSON` of a test-suite-result requested.
 * Request:
@@ -183,7 +183,7 @@ curl -X PUT-H "Content-type:application/json" -d '{"status":"terminated","descri
 Through this endpoint DELETE request, the uuid of the test-plan sent will be deleted.
 
 ```bash
-curl -X DELETE <base URL>/trr/test-suite-results/<test_plan_uuid>
+curl -X DELETE <base URL>/trr/test-suite-results/<test_suite_result_uuid>
 ```
 Response:
 * Headers:
