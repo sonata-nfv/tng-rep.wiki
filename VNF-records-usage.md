@@ -17,7 +17,7 @@ Content-type can be:
 
 * Request:
 ```bash
-curl -X GET -H "Content-type:application/json" <base URL>/records/vnfr/ns-instances
+curl -X GET -H "Content-type:application/json" <base URL>/records/vnfr/vnf-instances
 ```
 * Response:
 ```json
