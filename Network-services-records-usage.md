@@ -2,13 +2,13 @@ This page details the **Network Service Records** API.
 
 Records are created or updated as a consequence of service instantiation, which creates or updates one record per each service and function instance.
 
-# `/records/nsr/ns-instances`
+# `/nsrs`
 ## GET
 Through this endpoint GET request, the Records returns a `JSON` formatted paginated list of service records.
 
 * Request:
 ```bash
-curl -X GET -H "Content-type:application/json" <base URL>/records/nsr/ns-instances
+curl -X GET -H "Content-type:application/json" <base URL>/nsrs
 ```
 * Response:
 ```json
@@ -27,7 +27,7 @@ curl -X GET -H "Content-type:application/json" <base URL>/records/nsr/ns-instanc
 Through this endpoint POST request, the Records store a `JSON` of service record.
 * Request:
 ```bash
-curl -X POST -H "Content-type:application/json" --data-binary @spec/fixtures/nsr-example.json <base URL>/records/nsr/ns-instances
+curl -X POST -H "Content-type:application/json" --data-binary @spec/fixtures/nsr-example.json <base URL>/nsrs
 ```
 * Response:
 ```json
@@ -40,12 +40,12 @@ curl -X POST -H "Content-type:application/json" --data-binary @spec/fixtures/nsr
    "uuid":"32adeb1e-d981-16ec-dc44-e288e80067a1"
 }
 ```
-# `/records/nsr/ns-instances:<service_instance_uuid>`
+# `/nsrs/:<service_instance_uuid>`
 ## GET
 Through this endpoint GET request, the Records returns a `JSON` of service record requested.
 * Request:
 ```bash
-curl -X GET -H "Content-type:application/json" <base URL>/records/nsr/ns-instances/<service_instance_uuid>
+curl -X GET -H "Content-type:application/json" <base URL>/nsrs/<service_instance_uuid>
 ```
 * Response:
 ```json
@@ -65,11 +65,11 @@ curl -X GET -H "Content-type:application/json" <base URL>/records/nsr/ns-instanc
 Through this endpoint GET request, the Records sent as `JSON` of service record will be updated.
 * Request:
 ```
-curl -X PUT -H "Content-type:application/json" <base URL>/records/nsr/ns-instances/<service_instance_uuid> -d '{"id":<service uuid>,"descriptor_version":<latest service descriptor version>,"<field_to_be_updated>":<value>}'
+curl -X PUT -H "Content-type:application/json" <base URL>/nsrs/<service_instance_uuid> -d '{"id":<service uuid>,"descriptor_version":<latest service descriptor version>,"<field_to_be_updated>":<value>}'
 ```
 * Example:
 ```bash
-curl -X PUT -H "Content-type:application/json" localhost:4011/records/nsr/ns-instances/32adeb1e-d981-16ec-dc44-e288e80067a1 -d '{"status":"terminated","descriptor_version":"u1XvQWLbFaQQn.X8rBMr9pRwJSAZy5WhBFy8_OUt9-SzGOAR.490Oc4Ns.XtUN_8QhIJ6VXKbXza.TdAy08kC4","id":"32adeb1e-d981-16ec-dc44-e288e80067a1"}'
+curl -X PUT -H "Content-type:application/json" localhost:4011/nsrs/32adeb1e-d981-16ec-dc44-e288e80067a1 -d '{"status":"terminated","descriptor_version":"u1XvQWLbFaQQn.X8rBMr9pRwJSAZy5WhBFy8_OUt9-SzGOAR.490Oc4Ns.XtUN_8QhIJ6VXKbXza.TdAy08kC4","id":"32adeb1e-d981-16ec-dc44-e288e80067a1"}'
 ```
 * Response:
 ```json
@@ -85,7 +85,7 @@ curl -X PUT -H "Content-type:application/json" localhost:4011/records/nsr/ns-ins
 Through this endpoint DELETE request, the uuid of the Record sent will be deleted.
 
 ```bash
-curl -X DELETE <base URL>/records/nsr/ns-instances/<service_instance_uuid>
+curl -X DELETE <base URL>/nsrs/<service_instance_uuid>
 ```
 Response:
 * Headers:
@@ -93,3 +93,15 @@ Response:
     * Content-Type text/html
 * Body:
     * Empty
+
+# `/nsrs/ping`
+## GET
+Through this endpoint GET request, the Records returns a plain text with the message pong and 200OK. It can be used as readiness probe.
+* Request:
+```bash
+curl -X GET <base URL>/nsrs/ping
+```
+* Response:
+```
+pong
+```
