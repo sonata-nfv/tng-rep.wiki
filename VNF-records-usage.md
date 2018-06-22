@@ -2,7 +2,7 @@ This page details the **VNF Records** API.
 
 Records are created or updated as a consequence of service instantiation, which creates or updates one record per each function instance.
 
-# `/records/vnfr/vnf-instances`
+# `/vnfrs`
 ## GET
 Through this endpoint GET request, the Records returns a `JSON` formatted paginated list of VNF records.
 
@@ -17,7 +17,7 @@ Content-type can be:
 
 * Request:
 ```bash
-curl -X GET -H "Content-type:application/json" <base URL>/records/vnfr/vnf-instances
+curl -X GET -H "Content-type:application/json" <base URL>/vnfrs
 ```
 * Response:
 ```json
@@ -92,7 +92,7 @@ curl -X GET -H "Content-type:application/json" <base URL>/records/vnfr/vnf-insta
 Through this endpoint POST request, the Records store a `JSON` of vnf record.
 * Request:
 ```bash
-curl -X POST -H "Content-type:application/json" --data-binary @spec/fixtures/vnfr-example.json <base URL>/records/vnfr/vnf-instances
+curl -X POST -H "Content-type:application/json" --data-binary @spec/fixtures/vnfr-example.json <base URL>/vnfrs
 ```
 * Response:
 ```json
@@ -161,12 +161,12 @@ curl -X POST -H "Content-type:application/json" --data-binary @spec/fixtures/vnf
    "uuid":"1b5bab2a-8286-2b40-4827-dc5d6e37bf8e"
 }
 ```
-# `/records/vnfr/vnf-instances:<vnf_instance_uuid>`
+# `/vnfrs/:<vnf_instance_uuid>`
 ## GET
 Through this endpoint GET request, the Records returns a `JSON` of vnf record requested.
 * Request:
 ```bash
-curl -X GET -H "Content-type:application/json" <base URL>/records/vnfr/vnf-instances/<vnf_instance_uuid>
+curl -X GET -H "Content-type:application/json" <base URL>/vnfrs/<vnf_instance_uuid>
 ```
 * Response:
 ```json
@@ -244,7 +244,7 @@ curl -X PUT -H "Content-type:application/json" <base URL>/records/nsr/ns-instanc
 ```
 * Example:
 ```bash
-curl -X PUT -H "Content-type:application/json" localhost:4011/records/vnfr/vnf-instances/1b5bab2a-8286-2b40-4827-dc5d6e37bf8e -d '{"id":"1b5bab2a-8286-2b40-4827-dc5d6e37bf8e","descriptor_version":"i0ocAa","status":"normal operation","virtual_deployment_units":[{"id":"nostrud in","resource_requirements":{"cpu":{"vcpus":44612128},"memory":{"size":80183833}}}]}'
+curl -X PUT -H "Content-type:application/json" localhost:4011/vnfrs/1b5bab2a-8286-2b40-4827-dc5d6e37bf8e -d '{"id":"1b5bab2a-8286-2b40-4827-dc5d6e37bf8e","descriptor_version":"i0ocAa","status":"normal operation","virtual_deployment_units":[{"id":"nostrud in","resource_requirements":{"cpu":{"vcpus":44612128},"memory":{"size":80183833}}}]}'
 
 ```
 * Response:
@@ -273,9 +273,21 @@ curl -X PUT -H "Content-type:application/json" localhost:4011/records/vnfr/vnf-i
 Through this endpoint DELETE request, the uuid of the Records sent will be deleted.
 
 ```bash
-curl -X DELETE <base URL>/records/vnfr/vnf-instances/<vnf_instance_uuid>
+curl -X DELETE <base URL>/vnfrs/<vnf_instance_uuid>
 ```
 Response:
 * Headers:
     * Status: 200 OK
 * body: "OK: vnfr removed"
+
+# `/vnfrs/ping`
+## GET
+Through this endpoint GET request, the Records returns a plain text with the message poing and 200OK. It can be used as readiness probe.
+* Request:
+```bash
+curl -X GET <base URL>/vnfrs/ping
+```
+* Response:
+```
+pong
+```
