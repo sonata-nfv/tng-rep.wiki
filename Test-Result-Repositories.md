@@ -8,7 +8,7 @@ Through this endpoint GET request, the trr returns a `JSON` formatted paginated 
 
 * Request:
 ```bash
-curl -X GET -H "Content-type:application/json" <base URL>//trr/test-plans
+curl -X GET -H "Content-type:application/json" <base URL>/trr/test-plans
 ```
 * Response:
 ```json
@@ -23,6 +23,7 @@ curl -X GET -H "Content-type:application/json" <base URL>//trr/test-plans
     }
 ]
 ```
+
 ## POST
 Through this endpoint POST request, the trr store a `JSON` of a test-plans.
 
@@ -119,6 +120,17 @@ curl -X GET -H "Content-type:application/json" <base URL>/trr/test-suite-results
     }
 ]
 ```
+
+Aditionally, the endpoint allow searches by ns_uuid or test_uuid.
+
+```bash
+curl -X GET -H "Content-type:application/json" <base URL>/trr/test-suite-results?ns_uuid=<uuid>
+```
+
+```bash
+curl -X GET -H "Content-type:application/json" <base URL>/trr/test-suite-results?test_uuid=<uuid>
+```
+
 ## POST
 Through this endpoint POST request, the trr store a `JSON` of a test-suite-result.
 
