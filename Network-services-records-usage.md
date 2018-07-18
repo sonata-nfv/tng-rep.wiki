@@ -94,7 +94,7 @@ Response:
 * Body:
     * Empty
 
-# `/nsrs/ping`
+# `/nsrs/pings`
 ## GET
 Through this endpoint GET request, the Records returns a plain text with the message pong and 200OK. It can be used as readiness probe.
 * Request:
