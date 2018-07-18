@@ -280,7 +280,7 @@ Response:
     * Status: 200 OK
 * body: "OK: vnfr removed"
 
-# `/vnfrs/ping`
+# `/vnfrs/pings`
 ## GET
 Through this endpoint GET request, the Records returns a plain text with the message poing and 200OK. It can be used as readiness probe.
 * Request:
