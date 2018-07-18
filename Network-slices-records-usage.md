@@ -150,3 +150,15 @@ Response:
     * Content-Type text/html
 * Body:
     * Empty
+
+# `/ns-instances/pings`
+## GET
+Through this endpoint GET request, the Records returns a plain text with the message pong and 200OK. It can be used as readiness probe.
+* Request:
+```bash
+curl -X GET <base URL>/nsrs/ping
+```
+* Response:
+```
+pong
+```
